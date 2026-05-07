@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VELORA | Fashion Femme</title>
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- ICONS -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    :root{
+      --pink:#ff4fa3;
+      --rose:#ff7eb3;
+      --gold:#ffbf69;
+      --purple:#7b61ff;
+      --white:#ffffff;
+      --soft:#fff8fb;
+      --text:#555;
+      --dark:#2b2b2b;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--soft);
+      overflow-x:hidden;
+      color:var(--dark);
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      z-index:1000;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      padding:22px 8%;
+
+      background:rgba(255,255,255,0.85);
+      backdrop-filter:blur(12px);
+
+      border-bottom:1px solid rgba(255,255,255,0.4);
+
+      box-shadow:0 5px 25px rgba(255,79,163,0.08);
+    }
+
+    .logo{
+      font-size:38px;
+      font-family:'Playfair Display',serif;
+      font-weight:700;
+      color:var(--pink);
+      letter-spacing:2px;
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      gap:35px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#444;
+      font-weight:500;
+      position:relative;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:var(--pink);
+    }
+
+    nav a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:0%;
+      height:3px;
+      border-radius:10px;
+      background:linear-gradient(to right,var(--pink),var(--purple));
+      transition:0.4s;
+    }
+
+    nav a:hover::after{
+      width:100%;
+    }
+
+    .nav-btn{
+      padding:12px 24px;
+      background:linear-gradient(135deg,var(--pink),var(--purple));
+      color:white;
+      border-radius:40px;
+      text-decoration:none;
+      font-size:14px;
+      font-weight:600;
+      transition:0.4s;
+      box-shadow:0 10px 25px rgba(123,97,255,0.25);
+    }
+
+    .nav-btn:hover{
+      transform:translateY(-3px);
+    }
+
+    /* ================= HERO ================= */
+
+    .hero{
+      min-height:100vh;
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      padding:120px 8% 60px;
+
+      background:
+      radial-gradient(circle at top left,#ffd4e7 0%,transparent 35%),
+      radial-gradient(circle at bottom right,#d9cfff 0%,transparent 35%),
+      linear-gradient(to right,#fff7fb,#fffaf2);
+    }
+
+    .hero-text{
+      flex:1;
+      max-width:650px;
+      animation:fadeUp 1s ease;
+    }
+
+    .hero-text span{
+      color:var(--purple);
+      font-weight:600;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      font-size:14px;
+    }
+
+    .hero-text h1{
+      font-size:85px;
+      line-height:1;
+      margin:25px 0;
+      font-family:'Playfair Display',serif;
+      color:#222;
+    }
+
+    .hero-text h1 b{
+      color:var(--pink);
+    }
+
+    .hero-text p{
+      font-size:18px;
+      line-height:1.9;
+      color:#666;
+      margin-bottom:40px;
+      max-width:550px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:17px 38px;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.4s;
+      display:inline-block;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--pink),var(--purple));
+      color:white;
+      box-shadow:0 15px 30px rgba(255,79,163,0.25);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-5px);
+    }
+
+    .btn-light{
+      background:white;
+      color:#333;
+      border:1px solid #eee;
+    }
+
+    .btn-light:hover{
+      background:#fff0f7;
+      transform:translateY(-5px);
+    }
+
+    /* HERO IMAGE */
+
+    .hero-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      position:relative;
+    }
+
+    .hero-image img{
+      width:90%;
+      max-width:550px;
+      border-radius:40px;
+      object-fit:cover;
+
+      box-shadow:
+      0 30px 60px rgba(255,79,163,0.25);
+
+      animation:float 4s ease-in-out infinite;
+    }
+
+    .floating-card{
+      position:absolute;
+      background:white;
+      padding:18px 22px;
+      border-radius:20px;
+      box-shadow:0 15px 35px rgba(0,0,0,0.08);
+      animation:float 5s ease-in-out infinite;
+    }
+
+    .card-1{
+      top:15%;
+      left:5%;
+    }
+
+    .card-2{
+      bottom:12%;
+      right:5%;
+    }
+
+    .floating-card h4{
+      color:var(--pink);
+      margin-bottom:5px;
+      font-size:18px;
+    }
+
+    .floating-card p{
+      font-size:14px;
+      color:#666;
+    }
+
+    /* ================= SECTION ================= */
+
+    .section{
+      padding:110px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .section-title span{
+      color:var(--purple);
+      font-weight:600;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      font-size:14px;
+    }
+
+    .section-title h2{
+      font-size:60px;
+      margin-top:15px;
+      font-family:'Playfair Display',serif;
+      color:#222;
+    }
+
+    /* PRODUCTS */
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:35px;
+    }
+
+    .card{
+      background:white;
+      border-radius:30px;
+      overflow:hidden;
+      transition:0.5s;
+      box-shadow:0 15px 35px rgba(255,79,163,0.08);
+      position:relative;
+    }
+
+    .card:hover{
+      transform:translateY(-12px);
+      box-shadow:0 20px 50px rgba(123,97,255,0.15);
+    }
+
+    .card img{
+      width:100%;
+      height:420px;
+      object-fit:cover;
+      transition:0.6s;
+    }
+
+    .card:hover img{
+      transform:scale(1.05);
+    }
+
+    .badge{
+      position:absolute;
+      top:20px;
+      left:20px;
+      background:linear-gradient(to right,var(--pink),var(--purple));
+      color:white;
+      padding:10px 18px;
+      border-radius:30px;
+      font-size:12px;
+      font-weight:600;
+    }
+
+    .card-content{
+      padding:28px;
+    }
+
+    .card-content h3{
+      font-size:28px;
+      margin-bottom:12px;
+      font-family:'Playfair Display',serif;
+    }
+
+    .card-content p{
+      color:#777;
+      line-height:1.8;
+      margin-bottom:20px;
+    }
+
+    .bottom{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .price{
+      font-size:24px;
+      font-weight:700;
+      color:var(--pink);
+    }
+
+    .shop{
+      width:50px;
+      height:50px;
+      border:none;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--pink),var(--purple));
+      color:white;
+      cursor:pointer;
+      transition:0.4s;
+    }
+
+    .shop:hover{
+      transform:rotate(360deg) scale(1.1);
+    }
+
+    /* ================= BANNER ================= */
+
+    .banner{
+      margin:40px 8% 100px;
+      padding:100px 60px;
+      border-radius:40px;
+
+      background:
+      linear-gradient(135deg,
+      rgba(255,79,163,0.9),
+      rgba(123,97,255,0.9)),
+
+      url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1500&q=80');
+
+      background-size:cover;
+      background-position:center;
+
+      color:white;
+      text-align:center;
+    }
+
+    .banner h2{
+      font-size:65px;
+      font-family:'Playfair Display',serif;
+      margin-bottom:20px;
+    }
+
+    .banner p{
+      font-size:20px;
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+      margin-bottom:40px;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer{
+      background:white;
+      padding:90px 8% 40px;
+      border-top:1px solid #eee;
+    }
+
+    .footer-content{
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr;
+      gap:50px;
+      margin-bottom:50px;
+    }
+
+    .footer-brand h2{
+      font-size:45px;
+      color:var(--pink);
+      margin-bottom:20px;
+      font-family:'Playfair Display',serif;
+    }
+
+    .footer-brand p{
+      color:#666;
+      line-height:2;
+      max-width:450px;
+    }
+
+    .socials{
+      display:flex;
+      gap:15px;
+      margin-top:25px;
+    }
+
+    .socials i{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      background:#fff0f7;
+      color:var(--pink);
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      transition:0.4s;
+      cursor:pointer;
+    }
+
+    .socials i:hover{
+      background:linear-gradient(135deg,var(--pink),var(--purple));
+      color:white;
+      transform:translateY(-5px);
+    }
+
+    .footer-links h4{
+      margin-bottom:25px;
+      color:#222;
+    }
+
+    .footer-links a{
+      display:block;
+      text-decoration:none;
+      color:#666;
+      margin-bottom:15px;
+      transition:0.3s;
+    }
+
+    .footer-links a:hover{
+      color:var(--pink);
+      transform:translateX(5px);
+    }
+
+    .copyright{
+      text-align:center;
+      color:#888;
+      border-top:1px solid #eee;
+      padding-top:25px;
+      font-size:14px;
+    }
+
+    /* ================= ANIMATIONS ================= */
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-12px);
+      }
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:1100px){
+
+      .hero{
+        flex-direction:column;
+        text-align:center;
+        gap:60px;
+      }
+
+      .hero-text{
+        max-width:100%;
+      }
+
+      .hero-text p{
+        margin:auto auto 40px;
+      }
+
+      .hero-buttons{
+        justify-content:center;
+      }
+
+      .footer-content{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      header{
+        padding:18px 5%;
+      }
+
+      nav{
+        display:none;
+      }
+
+      .hero{
+        padding:140px 5% 80px;
+      }
+
+      .hero-text h1{
+        font-size:55px;
+      }
+
+      .section{
+        padding:90px 5%;
+      }
+
+      .section-title h2{
+        font-size:42px;
+      }
+
+      .banner{
+        margin:20px 5% 80px;
+        padding:70px 25px;
+      }
+
+      .banner h2{
+        font-size:42px;
+      }
+
+      footer{
+        padding:80px 5% 30px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <header>
+
+    <div class="logo">VELORA</div>
+
+    <nav>
+      <a href="#">Accueil</a>
+      <a href="#">Collections</a>
+      <a href="#">Tendances</a>
+      <a href="#">Boutique</a>
+      <a href="#">Contact</a>
+    </nav>
+
+    <a href="#" class="nav-btn">
+      Acheter
+    </a>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <span>Fashion Premium 2026</span>
+
+      <h1>
+        Révélez
+        Votre
+        <b>Élégance</b>
+      </h1>
+
+      <p>
+        Découvrez une mode féminine moderne, lumineuse et raffinée.
+        Des collections conçues pour les femmes élégantes,
+        ambitieuses et confiantes.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="#" class="btn btn-primary">
+          Explorer Maintenant
+        </a>
+
+        <a href="#" class="btn btn-light">
+          Voir la Collection
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="hero-image">
+
+      <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1000&q=80">
+
+      <div class="floating-card card-1">
+        <h4>+500 Styles</h4>
+        <p>Collection exclusive</p>
+      </div>
+
+      <div class="floating-card card-2">
+        <h4>Tendance 2026</h4>
+        <p>Fashion premium</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- COLLECTION -->
+
+  <section class="section">
+
+    <div class="section-title">
+
+      <span>Collections</span>
+
+      <h2>Nos Meilleures Créations</h2>
+
+    </div>
+
+    <div class="products">
+
+      <!-- CARD -->
+
+      <div class="card">
+
+        <span class="badge">BEST SELLER</span>
+
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80">
+
+        <div class="card-content">
+
+          <h3>Robe Glamour</h3>
+
+          <p>
+            Une robe élégante pensée pour les femmes sophistiquées
+            et modernes.
+          </p>
+
+          <div class="bottom">
+
+            <div class="price">45 000 FCFA</div>
+
+            <button class="shop">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- CARD -->
+
+      <div class="card">
+
+        <span class="badge">NEW</span>
+
+        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80">
+
+        <div class="card-content">
+
+          <h3>Fashion Chic</h3>
+
+          <p>
+            Un style moderne avec une touche luxueuse et féminine.
+          </p>
+
+          <div class="bottom">
+
+            <div class="price">38 000 FCFA</div>
+
+            <button class="shop">
+              <i class="fa-solid fa-heart"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- CARD -->
+
+      <div class="card">
+
+        <span class="badge">TREND</span>
+
+        <img src="https://images.unsplash.com/photo-1495385794356-15371f348c31?auto=format&fit=crop&w=900&q=80">
+
+        <div class="card-content">
+
+          <h3>Signature Luxe</h3>
+
+          <p>
+            Une collection haut de gamme inspirée des tendances parisiennes.
+          </p>
+
+          <div class="bottom">
+
+            <div class="price">52 000 FCFA</div>
+
+            <button class="shop">
+              <i class="fa-solid fa-star"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- BANNER -->
+
+  <section class="banner">
+
+    <h2>La Mode Qui Fait Briller</h2>
+
+    <p>
+      Élégance, féminité et modernité dans chaque détail.
+      Découvrez l'expérience fashion premium.
+    </p>
+
+    <a href="#" class="btn btn-light">
+      Acheter Maintenant
+    </a>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-content">
+
+      <div class="footer-brand">
+
+        <h2>VELORA</h2>
+
+        <p>
+          Une marque de mode féminine premium dédiée aux femmes
+          modernes qui aiment le luxe, la beauté et l'élégance.
+        </p>
+
+        <div class="socials">
+
+          <i class="fab fa-facebook-f"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-tiktok"></i>
+          <i class="fab fa-pinterest-p"></i>
+
+        </div>
+
+      </div>
+
+      <div class="footer-links">
+
+        <h4>Navigation</h4>
+
+        <a href="#">Accueil</a>
+        <a href="#">Collections</a>
+        <a href="#">Boutique</a>
+        <a href="#">Contact</a>
+
+      </div>
+
+      <div class="footer-links">
+
+        <h4>Support</h4>
+
+        <a href="#">Livraison</a>
+        <a href="#">Retours</a>
+        <a href="#">FAQ</a>
+        <a href="#">Assistance</a>
+
+      </div>
+
+    </div>
+
+    <div class="copyright">
+
+      © 2026 VELORA — Tous droits réservés.
+
+    </div>
+
+  </footer>
